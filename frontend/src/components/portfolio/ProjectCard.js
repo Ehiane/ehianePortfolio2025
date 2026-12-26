@@ -68,6 +68,9 @@ const ProjectCard = ({ project, index }) => {
                         right: { xs: '8px', md: '16px' },
                         top: { xs: '24px', md: '32px' },
                         bottom: '-8px',
+                        display: 'grid',
+                        gridTemplateRows: '24px minmax(0, 1fr)',
+                        gridTemplateColumns: 'minmax(0, 1fr)',
                         borderRadius: '8px 8px 0 0',
                         bgcolor: '#fff',
                         boxShadow: '0 8px 30px rgba(0,0,0,0.06)',
@@ -82,7 +85,6 @@ const ProjectCard = ({ project, index }) => {
                     {/* Browser Toolbar */}
                     <Box
                         sx={{
-                            height: '24px',
                             bgcolor: '#fff',
                             borderBottom: '1px solid rgba(0,0,0,0.05)',
                             display: 'flex',
@@ -136,8 +138,8 @@ const ProjectCard = ({ project, index }) => {
                                 style={{
                                     width: '100%',
                                     height: '100%',
-                                    objectFit: 'contain',
-                                    objectPosition: 'center',
+                                    objectFit: 'cover',
+                                    objectPosition: project.imagePosition ?? 'center top',
                                     transition: 'transform 0.7s',
                                 }}
                             />

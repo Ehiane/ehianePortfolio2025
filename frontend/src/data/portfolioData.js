@@ -54,6 +54,7 @@ export const roles = [
 export const projects = [
     {
         id: "fincurio",
+        imagePosition: "left top",
         title: "Fincurio",
         role: "Full Stack",
         description: "A financial reflection tool that emphasizes calm awareness over reactive number-crunching.",
