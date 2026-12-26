@@ -229,6 +229,7 @@ const FrostedTooltip = ({
                         <Box
                             sx={{
                                 color: '#ffffff',
+                                WebkitTextFillColor: 'currentColor',
                                 fontSize: '0.875rem',
                                 lineHeight: 1.5,
                                 fontWeight: 400,

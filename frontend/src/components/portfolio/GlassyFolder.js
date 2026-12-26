@@ -72,8 +72,8 @@ const GlassyFolder = ({ title, icon, items, onItemClick }) => {
     // Toggle open state on click
     const toggleFolder = () => setIsOpen(!isOpen);
 
-    // Get first 3 items
-    const displayItems = items.slice(0, 3);
+    const offset = (index) => index - (items.length - 1) / 2;
+    const compact = items.length > 3;
 
     // --- Animation Variants ---
 
@@ -90,16 +90,16 @@ const GlassyFolder = ({ title, icon, items, onItemClick }) => {
         },
         peek: (index) => ({
             y: -60 - (index * 8),
-            rotate: index === 0 ? -4 : index === 2 ? 4 : 0,
+            rotate: offset(index) * 4,
             scale: 1.02,
             z: 0,
             transition: { type: "spring", stiffness: 300, damping: 25 }
         }),
         open: (index) => ({
             y: -150,
-            x: index === 0 ? -110 : index === 2 ? 110 : 0,
-            rotate: index === 0 ? -15 : index === 2 ? 15 : 0,
-            scale: 1.1,
+            x: offset(index) * (compact ? 82 : 110),
+            rotate: offset(index) * (compact ? 9 : 15),
+            scale: compact ? 0.9 : 1.1,
             z: 0,
             transition: {
                 type: "spring",
@@ -228,7 +228,7 @@ const GlassyFolder = ({ title, icon, items, onItemClick }) => {
                         transformStyle: "preserve-3d"
                     }}
                 >
-                    {displayItems.map((item, index) => (
+                    {items.map((item, index) => (
                         <motion.div
                             key={item.id}
                             custom={index}

@@ -3,6 +3,8 @@ import { Box, Typography } from '@mui/material';
 import { roles } from '../../data/portfolioData';
 import { typography, spacing, sizing } from '../../theme/designTokens';
 
+const roleColor = (date) => /\bPresent$/i.test(date) ? '#22c55e' : '#f97316';
+
 const Experience = () => {
     const [hoveredIndex, setHoveredIndex] = useState(null);
 
@@ -144,19 +146,20 @@ const Experience = () => {
                             transition: 'all 0.5s ease-in-out',
                         }}
                     >
-                        {/* Timeline Dot - All Green */}
+                        {/* Timeline dot */}
                         <Box
                             sx={{
                                 width: sizing.timelineDot,
                                 height: sizing.timelineDot,
                                 borderRadius: '50%',
-                                bgcolor: '#22c55e', // All green
+                                color: roleColor(getDisplayDate(role)),
+                                bgcolor: 'currentColor',
                                 mt: 1,
                                 flexShrink: 0,
                                 transition: 'all 0.5s ease-in-out',
                                 transitionDelay: hoveredIndex === index ? '0.1s' : '0s',
                                 boxShadow: hoveredIndex === index
-                                    ? '0 0 12px #22c55e'
+                                    ? '0 0 12px currentColor'
                                     : 'none',
                             }}
                         />
@@ -237,7 +240,7 @@ const Experience = () => {
                                                             width: '6px',
                                                             height: '6px',
                                                             borderRadius: '50%',
-                                                            bgcolor: '#22c55e',
+                                                            bgcolor: roleColor(subRole.date),
                                                             flexShrink: 0,
                                                         }}
                                                     />

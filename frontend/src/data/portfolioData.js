@@ -22,8 +22,8 @@ export const roles = [
         subRoles: [
             {
                 title: "Associate Software Engineer",
-                date: "2026",
-                description: "Recently started - currently onboarding and learning the ropes",
+                date: "Jan 2026 — Present",
+                description: "Translate day-to-day business needs into improvements to SEL’s enterprise resource planning (ERP) system that help teams manage data and streamline their workflows.",
                 visible: true
             },
             {
@@ -36,7 +36,7 @@ export const roles = [
     {
         company: "Jeroyaf Accounting and Tax Services",
         role: "Software Engineer",
-        date: "June 2025 — Present",
+        date: "June 2025 — Dec 2025",
         logo: "JAT",
         description:
             "Developed and maintained software solutions for accounting and tax management systems. Built robust applications that streamlined financial operations and client services.",
@@ -149,12 +149,21 @@ export const socialLinks = {
 export const achievements = {
     certifications: [
         {
+            id: 'cert-4',
+            title: 'Foundations of AI Engineering',
+            issuer: 'CodePath',
+            date: 'Summer 2026',
+            description: 'Earned a Certificate of Achievement with Honors for outstanding performance in CodePath’s Foundations of AI Engineering course.',
+            image: '/images/achievements/certifications/CodePath_Ehiane_Oigiagbe_AI_Engineering.png',
+            certificatePdf: '/images/achievements/certifications/CodePath_Ehiane_Oigiagbe_AI_Engineering.pdf'
+        },
+        {
             id: 'cert-1',
             title: 'Technical Interview Prep',
             issuer: 'CodePath',
             date: 'December 2025',
             description: 'Comprehensive technical interview preparation program covering data structures, algorithms, and problem-solving strategies for technical interviews.',
-            credentialUrl: null, // PDF available
+            certificatePdf: '/images/achievements/certifications/CodePath_Ehiane_Oigiagbe_TIP02_Certificate.pdf',
             image: '/images/achievements/certifications/codepath.png'
         },
         {

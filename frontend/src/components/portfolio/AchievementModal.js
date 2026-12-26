@@ -538,27 +538,6 @@ const AchievementModal = ({ item, onClose, open, isCertification, onView3D }) =>
                                                 Download Certificate
                                             </Button>
                                         )}
-                                        {item.issuer === 'CodePath' && (
-                                            <Button
-                                                component="a"
-                                                href="/images/achievements/certifications/CodePath_Ehiane_Oigiagbe_TIP02_Certificate.pdf"
-                                                download
-                                                sx={{
-                                                    bgcolor: '#39d353',
-                                                    color: '#000',
-                                                    fontWeight: 600,
-                                                    px: 3,
-                                                    py: 1.5,
-                                                    borderRadius: '100px',
-                                                    textTransform: 'none',
-                                                    '&:hover, &:active': {
-                                                        bgcolor: '#43e06a',
-                                                    },
-                                                }}
-                                            >
-                                                Download Certificate
-                                            </Button>
-                                        )}
                                         {item.title === 'AfroTech 2025' && (
                                             <Button
                                                 variant="contained"

@@ -419,38 +419,48 @@ const Hero = () => {
                     variant="h4"
                     sx={{
                         fontSize: typography.h4,
-                        fontFamily: '"Playfair Display", serif',
+                        fontFamily: '"Source Serif 4", serif',
                         fontStyle: 'italic',
-                        fontWeight: 400,
+                        fontWeight: 300,
                         mb: 1,
                         lineHeight: 1.2,
                     }}
                 >
                     <Typography
-                        component="span"
+                        component="a"
+                        href="#github"
+                        onClick={(event) => {
+                            event.preventDefault();
+                            document.getElementById('github').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }}
                         sx={{
-                            fontWeight: 600,
+                            fontWeight: 'inherit',
                             color: 'text.primary',
                             fontSize: 'inherit',
                             fontFamily: 'inherit',
                             fontStyle: 'inherit',
+                            textDecoration: 'underline',
+                            textDecorationThickness: '1px',
+                            transition: 'color 0.3s',
+                            '&:hover, &:active': { color: '#39d353' },
                         }}
                     >
-                        Building
+                        Always learning
                     </Typography>
-                    {' '}
+                    {'. '}
                     <Typography
                         component="a"
                         onClick={() => {
                             document.getElementById('projects').scrollIntoView({ behavior: 'smooth', block: 'start' });
                         }}
                         sx={{
-                            fontWeight: 400,
+                            fontWeight: 'inherit',
                             color: 'text.primary',
                             fontSize: 'inherit',
                             fontFamily: 'inherit',
                             fontStyle: 'inherit',
                             textDecoration: 'underline',
+                            textDecorationThickness: '1px',
                             cursor: 'pointer',
                             transition: 'color 0.3s',
                             '&:hover, &:active': {
@@ -461,21 +471,29 @@ const Hero = () => {
                             },
                         }}
                     >
-                        Software
+                        Always building
                     </Typography>
-                    {' To Help '}
+                    {'. '}
                     <Typography
                         component="a"
                         onClick={() => {
-                            document.getElementById('achievements').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            const experience = document.getElementById('experience');
+                            const projects = document.getElementById('projects');
+                            // Keep Projects below the fold without clipping Experience on short screens.
+                            const top = Math.min(
+                                experience.getBoundingClientRect().top,
+                                projects.getBoundingClientRect().top - window.innerHeight
+                            );
+                            window.scrollBy({ top, behavior: 'smooth' });
                         }}
                         sx={{
-                            fontWeight: 400,
+                            fontWeight: 'inherit',
                             color: 'text.primary',
                             fontSize: 'inherit',
                             fontFamily: 'inherit',
                             fontStyle: 'inherit',
                             textDecoration: 'underline',
+                            textDecorationThickness: '1px',
                             cursor: 'pointer',
                             transition: 'color 0.3s',
                             '&:hover, &:active': {
@@ -486,7 +504,7 @@ const Hero = () => {
                             },
                         }}
                     >
-                        People
+                        Always becoming
                     </Typography>
                     .
                 </Typography>
@@ -502,123 +520,6 @@ const Hero = () => {
                         mt: 4,
                     }}
                 >
-                    Computer Science graduate from{' '}
-                    <FrostedTooltip
-                        title={
-                            <Box sx={{ textAlign: 'center' }}>
-                                <Box
-                                    component="img"
-                                    src="/images/wsuCougarsFlag.gif"
-                                    alt="WSU Cougars Flag"
-                                    sx={{
-                                        width: '48px',
-                                        height: 'auto',
-                                        mb: 0.5,
-                                        borderRadius: '4px',
-                                        display: 'block',
-                                        margin: '0 auto',
-                                    }}
-                                />
-                                <Typography sx={{ fontSize: '0.85rem', mb: 0.5 }}>
-                                    Washington State University
-                                </Typography>
-                                <Typography
-                                    component="a"
-                                    href="https://www.linkedin.com/posts/ehiane-oigiagbe_wsugrad-classof2025-computerscience-activity-7325900623353122817-3JLI?utm_source=share&utm_medium=member_desktop&rcm=ACoAADnTtAMBmoNJRlQWeYEy2ywCMLykjyUqkh4"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    sx={{
-                                        color: '#39d353',
-                                        textDecoration: 'underline',
-                                        cursor: 'pointer',
-                                        fontSize: '0.75rem'
-                                    }}
-                                >
-                                    View LinkedIn Post
-                                </Typography>
-                            </Box>
-                        }
-                        placement="top"
-                        enterTouchDelay={0}
-                    >
-                        <motion.span
-                            initial="initial"
-                            animate="animate"
-                            variants={swayVariants}
-                            style={{ display: 'inline' }}
-                        >
-                            <Typography
-                                component="span"
-                                sx={{
-                                    textDecoration: 'underline',
-                                    cursor: 'pointer',
-                                    color: 'text.secondary',
-                                    '&:hover, &:active': {
-                                        color: '#39d353',
-                                    },
-                                }}
-                            >
-                                Washington State University
-                            </Typography>
-                        </motion.span>
-                    </FrostedTooltip>
-                    {' '}and former Software Test Engineer Intern at{' '}
-                    <FrostedTooltip
-                        title={
-                            <Box sx={{ textAlign: 'center' }}>
-                                <Box
-                                    component="img"
-                                    src="https://selinc.com/favicon.ico"
-                                    alt="SEL Logo"
-                                    sx={{
-                                        height: '40px',
-                                        mb: 0.5,
-                                    }}
-                                />
-                                <Typography sx={{ fontSize: '0.85rem', mb: 0.5 }}>
-                                    Schweitzer Engineering Laboratories
-                                </Typography>
-                                <Typography
-                                    component="a"
-                                    href="https://selinc.com/"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    sx={{
-                                        color: '#39d353',
-                                        textDecoration: 'underline',
-                                        cursor: 'pointer',
-                                        fontSize: '0.75rem'
-                                    }}
-                                >
-                                    Visit Website
-                                </Typography>
-                            </Box>
-                        }
-                        placement="top"
-                        enterTouchDelay={0}
-                    >
-                        <motion.span
-                            initial="initial"
-                            animate="animate"
-                            variants={swayVariants}
-                            style={{ display: 'inline' }}
-                        >
-                            <Typography
-                                component="span"
-                                sx={{
-                                    textDecoration: 'underline',
-                                    cursor: 'pointer',
-                                    color: 'text.secondary',
-                                    '&:hover, &:active': {
-                                        color: '#39d353',
-                                    },
-                                }}
-                            >
-                                Schweitzer Engineering Laboratories
-                            </Typography>
-                        </motion.span>
-                    </FrostedTooltip>
-                    .{' '}
                     <Typography
                         component="span"
                         sx={{
@@ -627,8 +528,12 @@ const Hero = () => {
                             backgroundClip: 'text',
                             WebkitBackgroundClip: 'text',
                             WebkitTextFillColor: 'transparent',
-                            animation: 'colorFill 5.5s ease-in-out infinite',
-                            '@keyframes colorFill': {
+                            animation: 'bioFill 5.5s ease-in-out infinite',
+                            '@media (prefers-reduced-motion: reduce)': {
+                                animation: 'none',
+                                backgroundPosition: '100% 0',
+                            },
+                            '@keyframes bioFill': {
                                 '0%': {
                                     backgroundPosition: '100% 0',
                                 },
@@ -641,9 +546,127 @@ const Hero = () => {
                             },
                         }}
                     >
-                        Building software that makes complex systems feel accessible
+                        I’m currently an Associate Software Engineer at{' '}
+                        <FrostedTooltip
+                            title={
+                                <Box sx={{ textAlign: 'center' }}>
+                                    <Box
+                                        component="img"
+                                        src="https://selinc.com/favicon.ico"
+                                        alt="SEL Logo"
+                                        sx={{
+                                            height: '40px',
+                                            mb: 0.5,
+                                        }}
+                                    />
+                                    <Typography sx={{ fontSize: '0.85rem', mb: 0.5 }}>
+                                        Schweitzer Engineering Laboratories
+                                    </Typography>
+                                    <Typography
+                                        component="a"
+                                        href="https://selinc.com/"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        sx={{
+                                            color: '#39d353',
+                                            textDecoration: 'underline',
+                                            cursor: 'pointer',
+                                            fontSize: '0.75rem'
+                                        }}
+                                    >
+                                        Visit Website
+                                    </Typography>
+                                </Box>
+                            }
+                            placement="top"
+                            enterTouchDelay={0}
+                        >
+                            <motion.span
+                                initial="initial"
+                                animate="animate"
+                                variants={swayVariants}
+                                style={{ display: 'inline' }}
+                            >
+                                <Typography
+                                    component="span"
+                                    sx={{
+                                        textDecoration: 'underline',
+                                        cursor: 'pointer',
+                                        color: 'text.secondary',
+                                        '&:hover, &:active': {
+                                            color: '#39d353',
+                                            WebkitTextFillColor: '#39d353',
+                                        },
+                                    }}
+                                >
+                                    Schweitzer Engineering Laboratories
+                                </Typography>
+                            </motion.span>
+                        </FrostedTooltip>
+                        , where I improve how teams manage data in our ERP system. I earned my computer science degree at{' '}
+                        <FrostedTooltip
+                            title={
+                                <Box sx={{ textAlign: 'center' }}>
+                                    <Box
+                                        component="img"
+                                        src="/images/wsuCougarsFlag.gif"
+                                        alt="WSU Cougars Flag"
+                                        sx={{
+                                            width: '48px',
+                                            height: 'auto',
+                                            mb: 0.5,
+                                            borderRadius: '4px',
+                                            display: 'block',
+                                            margin: '0 auto',
+                                        }}
+                                    />
+                                    <Typography sx={{ fontSize: '0.85rem', mb: 0.5 }}>
+                                        Washington State University
+                                    </Typography>
+                                    <Typography
+                                        component="a"
+                                        href="https://www.linkedin.com/posts/ehiane-oigiagbe_wsugrad-classof2025-computerscience-activity-7325900623353122817-3JLI?utm_source=share&utm_medium=member_desktop&rcm=ACoAADnTtAMBmoNJRlQWeYEy2ywCMLykjyUqkh4"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        sx={{
+                                            color: '#39d353',
+                                            textDecoration: 'underline',
+                                            cursor: 'pointer',
+                                            fontSize: '0.75rem'
+                                        }}
+                                    >
+                                        View LinkedIn Post
+                                    </Typography>
+                                </Box>
+                            }
+                            placement="top"
+                            enterTouchDelay={0}
+                        >
+                            <motion.span
+                                initial="initial"
+                                animate="animate"
+                                variants={swayVariants}
+                                style={{ display: 'inline' }}
+                            >
+                                <Typography
+                                    component="span"
+                                    sx={{
+                                        textDecoration: 'underline',
+                                        cursor: 'pointer',
+                                        color: 'text.secondary',
+                                        '&:hover, &:active': {
+                                            color: '#39d353',
+                                            WebkitTextFillColor: '#39d353',
+                                        },
+                                    }}
+                                >
+                                    Washington State University
+                                </Typography>
+                            </motion.span>
+                        </FrostedTooltip>
+                        {' '}and earned a Foundations of AI Engineering certificate with honors from CodePath.{' '}
+                        I built TreeInspect to help students visualize tree algorithms.
                     </Typography>
-                    .
                 </Typography>
             </Box>
 
