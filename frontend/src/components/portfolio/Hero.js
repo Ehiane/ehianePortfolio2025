@@ -25,6 +25,20 @@ const greetings = [
     "Yo! 🎉 Check out what I've been building"
 ];
 
+const bioTooltipLabel = {
+    textDecoration: 'underline',
+    cursor: 'pointer',
+    color: 'text.secondary',
+    // Mobile browsers can skip inline-block tooltip labels when clipping the bio gradient.
+    '@media (hover: none), (pointer: coarse), (max-width: 900px)': {
+        WebkitTextFillColor: 'currentColor',
+    },
+    '&:hover, &:active': {
+        color: '#39d353',
+        WebkitTextFillColor: 'currentColor',
+    },
+};
+
 const Hero = () => {
     const [isHovered, setIsHovered] = useState(false);
     const [randomBanner, setRandomBanner] = useState('');
@@ -597,15 +611,7 @@ const Hero = () => {
                             >
                                 <Typography
                                     component="span"
-                                    sx={{
-                                        textDecoration: 'underline',
-                                        cursor: 'pointer',
-                                        color: 'text.secondary',
-                                        '&:hover, &:active': {
-                                            color: '#39d353',
-                                            WebkitTextFillColor: '#39d353',
-                                        },
-                                    }}
+                                    sx={bioTooltipLabel}
                                 >
                                     Schweitzer Engineering Laboratories
                                 </Typography>
@@ -658,15 +664,7 @@ const Hero = () => {
                             >
                                 <Typography
                                     component="span"
-                                    sx={{
-                                        textDecoration: 'underline',
-                                        cursor: 'pointer',
-                                        color: 'text.secondary',
-                                        '&:hover, &:active': {
-                                            color: '#39d353',
-                                            WebkitTextFillColor: '#39d353',
-                                        },
-                                    }}
+                                    sx={bioTooltipLabel}
                                 >
                                     Washington State University
                                 </Typography>
