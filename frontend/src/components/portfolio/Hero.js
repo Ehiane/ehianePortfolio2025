@@ -529,6 +529,14 @@ const Hero = () => {
                             WebkitBackgroundClip: 'text',
                             WebkitTextFillColor: 'transparent',
                             animation: 'bioFill 5.5s ease-in-out infinite',
+                            '& > a': {
+                                color: 'inherit',
+                                textDecoration: 'underline',
+                                '&:hover, &:focus-visible': {
+                                    color: '#39d353',
+                                    WebkitTextFillColor: 'currentColor',
+                                },
+                            },
                             '@media (prefers-reduced-motion: reduce)': {
                                 animation: 'none',
                                 backgroundPosition: '100% 0',
@@ -603,7 +611,7 @@ const Hero = () => {
                                 </Typography>
                             </motion.span>
                         </FrostedTooltip>
-                        , where I improve how teams manage data in our ERP system. I earned my computer science degree at{' '}
+                        , where I build features that improve everyday tasks for teams using our ERP system. I earned my computer science degree from{' '}
                         <FrostedTooltip
                             title={
                                 <Box sx={{ textAlign: 'center' }}>
@@ -664,8 +672,19 @@ const Hero = () => {
                                 </Typography>
                             </motion.span>
                         </FrostedTooltip>
-                        {' '}and earned a Foundations of AI Engineering certificate with honors from CodePath.{' '}
-                        I built TreeInspect to help students visualize tree algorithms.
+                        {' '}and a{' '}
+                        <a href="https://lnkd.in/p/gcgJUZAx" target="_blank" rel="noopener noreferrer">
+                            Foundations of AI Engineering certificate
+                        </a>
+                        {' '}with honors from{' '}
+                        <a
+                            href="https://www.codepath.org/courses?utm_term=codepath&utm_campaign=Search_Tech_Interview_Prep_Paid_Tuff&utm_source=google_ads&utm_medium=ppc&utm_id=23420024539&hsa_acc=1387130392&hsa_cam=23420024539&hsa_grp=194527595001&hsa_ad=833401413516&hsa_src=g&hsa_tgt=kwd-394273155797&hsa_kw=codepath&hsa_mt=e&hsa_net=adwords&hsa_ver=3&gad_source=1&gad_campaignid=23420024539&gbraid=0AAAAACe4_dCw-RNmuu70HcEwhsZqGsdrj&gclid=Cj0KCQiA6L3ZBhD_ARIsAPN7R792nykulivv5JBKud_RBQvNrrQ2IcD4X-GpQlJ5h5Ywf1VY_rQo6PQaAvhUEALw_wcB"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            CodePath
+                        </a>
+                        .
                     </Typography>
                 </Typography>
             </Box>
